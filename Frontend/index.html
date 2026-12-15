@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta name="description" content="CampusFlow room scheduling and conflict management for the CS Department." />
+    <title>CampusFlow | CS Department Scheduling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="login-screen" id="login-screen">
+      <section class="login-card" aria-label="CampusFlow sign in">
+        <div class="portal-selection" id="portal-selection">
+          <div class="login-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m3 12 13-7 13 7-13 7L3 12Z"/><path d="M8 15v6c4 4 12 4 16 0v-6M29 12v8"/></svg></div>
+          <a class="login-brand" href="#" aria-label="CampusFlow home"><strong>CAMPUSFLOW</strong><span>CS DEPARTMENT</span></a>
+          <p class="login-tagline">Smart Scheduling <i>•</i> Resource Allocation</p>
+          <div class="login-options" role="group" aria-label="Choose your portal">
+            <button type="button" class="login-option" id="login-as-admin" aria-label="Admin Login: College staff and lab instructors">
+              <svg class="portal-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v8c0 7-4.7 11.7-11 14-6.3-2.3-11-7-11-14V7l11-4Z"/><path d="m11.5 15.5 3 3 6-6"/></svg>
+              <strong>Admin Login</strong><small>College staff and<br>lab instructors</small>
+              <span class="portal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+            <button type="button" class="login-option" id="login-as-organizer" aria-label="Organizer Login: Students and event organizers">
+              <svg class="portal-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><circle cx="6.5" cy="13" r="3.5"/><circle cx="25.5" cy="13" r="3.5"/><path d="M7 27v-3c0-5 3.5-8 9-8s9 3 9 8v3H7Zm-5-1v-2c0-3.5 1.8-5.6 5-6.3m23 8.3v-2c0-3.5-1.8-5.6-5-6.3"/></svg>
+              <strong>Organizer Login</strong><small>Students and event<br>organizers</small>
+              <span class="portal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+          </div>
+          <div class="portal-divider" aria-hidden="true"></div>
+          <p class="portal-footer">Choose your portal to continue</p>
+        </div>
+        <section class="portal-login" id="portal-login" hidden>
+          <button type="button" class="back-to-portals" id="back-to-portals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Back to Portal Selection</button>
+          <div class="login-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m3 12 13-7 13 7-13 7L3 12Z"/><path d="M8 15v6c4 4 12 4 16 0v-6M29 12v8"/></svg></div>
+          <p class="login-eyebrow">CAMPUSFLOW <span>•</span> CS DEPARTMENT</p>
+          <h1 id="login-heading">Admin Login</h1>
+          <p class="login-intro" id="login-intro">Sign in with your college account.</p>
+          <form id="login-form" class="login-form">
+            <label class="field-label">Username<input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Enter your username" /></label>
+            <label class="field-label">Password<span class="password-control"><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" /><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+            <div id="login-error" class="form-error" role="alert" aria-live="polite"></div>
+            <button type="submit" class="button button-primary login-submit">Sign In</button>
+          </form>
+          <button type="button" class="registration-toggle" id="registration-toggle" hidden>New student? Register here</button>
+          <section class="registration-panel" id="registration-panel" hidden>
+            <h2>Student registration</h2>
+            <p>Register with your college account. Your Organizer account needs Admin approval before you can sign in.</p>
+            <form id="registration-form" class="login-form">
+              <label class="field-label">Full name<input name="name" autocomplete="name" required maxlength="120" placeholder="Your full name" /></label>
+              <label class="field-label">College email<input name="email" type="email" autocomplete="email" required placeholder="name@kletech.ac.in" /></label>
+              <label class="field-label" for="registration-password">Create password<input id="registration-password" name="password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="registration-password-hint" placeholder="At least 6 characters" /><small id="registration-password-hint">Use at least 6 characters. You can sign in with this password after Admin approval.</small></label>
+              <div id="registration-message" class="form-error" role="status" aria-live="polite"></div>
+              <button type="submit" class="button button-primary login-submit">Submit for approval</button>
+            </form>
+          </section>
+        </section>
+      </section>
+      <p class="login-screen-footer">CS Department <span>•</span> CAMPUSFLOW</p>
+    </main>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand sidebar-brand" id="sidebar-brand" href="#dashboard" aria-label="CampusFlow dashboard">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5 16 6l11 6.5v12H5z"/><path d="M11 24.5v-8h10v8M9 12.5h14M16 6v4"/></svg></span>
+          <span class="brand-copy"><strong>CAMPUSFLOW</strong><small>CS Department</small></span>
+        </a>
+        <div class="sidebar-workspace"><span class="workspace-mark">CS</span><span><strong>Computer Science</strong><small>Department workspace</small></span><span class="workspace-chevron" aria-hidden="true">⌄</span></div>
+
+        <p class="side-label">SCHEDULING</p>
+        <nav class="primary-nav" aria-label="Workspace navigation">
+          <a href="#dashboard" class="nav-link" data-view="dashboard"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></a>
+          <a href="#create" class="nav-link" data-view="create"><span class="nav-icon" data-icon="add"></span><span class="nav-label">Create Event</span><span class="nav-shortcut">NEW</span></a>
+          <a href="#timetable" class="nav-link" data-view="timetable"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Calendar &amp; Timetable</span></a>
+          <a href="#availability" class="nav-link" data-view="availability"><span class="nav-icon" data-icon="room"></span><span class="nav-label">Room Availability</span></a>
+          <a href="#bookings" class="nav-link" data-view="bookings"><span class="nav-icon" data-icon="bookings"></span><span class="nav-label">All Bookings</span></a>
+          <a href="#my-bookings" class="nav-link" data-view="my-bookings" data-role-only="Organizer"><span class="nav-icon" data-icon="bookings"></span><span class="nav-label">My Bookings</span></a>
+          <a href="#equipment-requests" class="nav-link" data-view="equipment-requests" data-role-only="Organizer"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Equipment Requests</span></a>
+        </nav>
+
+        <p class="side-label side-label-admin" data-role-only="Admin">ADMINISTRATION</p>
+        <nav class="primary-nav" aria-label="Administration navigation" data-role-only="Admin">
+          <a href="#conflict-management" class="nav-link" data-view="conflict-management" data-role-only="Admin"><span class="nav-icon" data-icon="alert"></span><span class="nav-label">Conflict Management</span></a>
+          <a href="#resource-management" class="nav-link" data-view="resource-management" data-role-only="Admin"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Resource Management</span></a>
+          <a href="#approvals" class="nav-link" data-view="approvals" data-role-only="Admin"><span class="nav-icon" data-icon="people"></span><span class="nav-label">Student Approvals</span></a>
+          <a href="#organizer-management" class="nav-link" data-view="organizer-management" data-role-only="Admin"><span class="nav-icon" data-icon="users"></span><span class="nav-label">Organizer Management</span></a>
+          <a href="#scheduling-analytics" class="nav-link" data-view="scheduling-analytics" data-role-only="Admin"><span class="nav-icon" data-icon="calendar"></span><span class="nav-label">Scheduling Analytics</span></a>
+          <a href="#booking-history" class="nav-link" data-view="booking-history" data-role-only="Admin"><span class="nav-icon" data-icon="bookings"></span><span class="nav-label">Booking History</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-help"><span class="help-icon">✳</span><strong>Need a hand?</strong><p>Contact your department administrator for scheduling support.</p><button id="help-button" type="button" class="help-link">Get support <span>↗</span></button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button class="collapse-button" id="collapse-sidebar" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <div class="topbar-title"><span class="topbar-context">COMPUTER SCIENCE <span>/</span> DEPARTMENT</span><h1 id="page-title">Dashboard</h1><p id="page-description">A live view of your department schedule.</p></div>
+          <div class="topbar-actions"><span class="topbar-date" id="today-label"></span><button class="icon-button" id="refresh-button" type="button" aria-label="Refresh current data" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg></button><button class="sidebar-profile topbar-profile" id="profile-button" type="button" aria-label="Signed-in account details"><span class="profile-avatar" id="user-avatar">CS</span><span class="profile-copy"><strong id="user-email">CampusFlow account</strong><small id="role-badge">Not signed in</small></span></button><button class="button button-quiet logout-button" id="logout-button" type="button" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg><span>Log out</span></button></div>
+        </header>
+        <section class="page-content" id="page-content" tabindex="-1"></section>
+        <footer class="app-footer"><span>CampusFlow <span id="year"></span> · CS Department</span><span>Room to do great work.</span></footer>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-relevant="additions"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
